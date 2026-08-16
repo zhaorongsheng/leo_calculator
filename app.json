@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/put/put",
+    "pages/call/call"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#0a0e27",
+    "navigationBarTitleText": "外星人的计算器",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0e27"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

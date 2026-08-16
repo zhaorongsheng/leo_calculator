@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# 微信开发者工具
+project.private.config.json
+
+# WorkBuddy
+.workbuddy/
+
+# 依赖与构建
+node_modules/
+miniprogram_npm/

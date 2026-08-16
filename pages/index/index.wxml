@@ -1,0 +1,50 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 外星人头像区域 -->
+  <view class="hero">
+    <view class="alien-avatar">
+      <view class="alien-emoji">👽</view>
+    </view>
+    <view class="title">外星人的计算器</view>
+    <view class="subtitle">期权年化收益率计算器</view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="menu">
+    <!-- PUT 入口 -->
+    <view class="menu-item put" bindtap="goToPut">
+      <view class="menu-icon">📉</view>
+      <view class="menu-text">
+        <view class="menu-title">计算 PUT</view>
+        <view class="menu-desc">看跌期权年化收益率</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <!-- CALL 入口 -->
+    <view class="menu-item call" bindtap="goToCall">
+      <view class="menu-icon">📈</view>
+      <view class="menu-text">
+        <view class="menu-title">计算 CALL</view>
+        <view class="menu-desc">看涨期权年化收益率</view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 公式说明 -->
+  <view class="card formula-card">
+    <view class="formula-title">📐 计算公式</view>
+    <view class="formula-item">
+      <text class="formula-label">PUT：</text>
+      <text class="formula-text">put价格 / (标的价格 - put价格) × 365 / 到期天数</text>
+    </view>
+    <view class="formula-item">
+      <text class="formula-label">CALL：</text>
+      <text class="formula-text">call价格 / 标的价格 × 365 / 到期天数</text>
+    </view>
+    <view class="formula-note">到期天数 = 到期日期 - 当前日期（不足一天算一天）</view>
+  </view>
+
+  <view class="footer">— 来自外太空的计算器 —</view>
+</view>

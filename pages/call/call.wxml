@@ -1,0 +1,99 @@
+<!--pages/call/call.wxml-->
+<view class="container">
+  <!-- 标题 -->
+  <view class="page-header">
+    <view class="header-icon">📈</view>
+    <view class="header-title">CALL 年化收益率</view>
+    <view class="header-desc">看涨期权年化收益率计算</view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="card input-card">
+    <!-- CALL 价格 -->
+    <view class="input-group">
+      <view class="input-label">CALL 价格</view>
+      <view class="input-wrapper">
+        <input
+          class="input-field"
+          type="digit"
+          placeholder="请输入 call 价格"
+          value="{{callPrice}}"
+          bindinput="onCallPriceInput"
+        />
+        <text class="input-unit">¥</text>
+      </view>
+    </view>
+
+    <!-- 标的价格 -->
+    <view class="input-group">
+      <view class="input-label">标的价格</view>
+      <view class="input-wrapper">
+        <input
+          class="input-field"
+          type="digit"
+          placeholder="请输入标的价格"
+          value="{{underlyingPrice}}"
+          bindinput="onUnderlyingPriceInput"
+        />
+        <text class="input-unit">¥</text>
+      </view>
+    </view>
+
+    <!-- 到期日期 -->
+    <view class="input-group">
+      <view class="input-label">到期日期</view>
+      <picker
+        mode="date"
+        value="{{expiryDate}}"
+        start="{{minDate}}"
+        bindchange="onDateChange"
+      >
+        <view class="date-picker">
+          <text class="date-value">{{expiryDate}}</text>
+          <text class="date-icon">📅</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 错误提示 -->
+  <view class="error-msg" wx:if="{{errorMsg}}">
+    <text>⚠️ {{errorMsg}}</text>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="btn-group">
+    <button class="btn btn-calculate" bindtap="onCalculate">计 算</button>
+    <button class="btn btn-reset" bindtap="onReset">重 置</button>
+  </view>
+
+  <!-- 结果区域 -->
+  <view class="card result-card" wx:if="{{result}}">
+    <view class="result-label">年化收益率</view>
+    <view class="result-value call-color">{{result}}</view>
+    <view class="result-detail">
+      <view class="detail-row">
+        <text class="detail-key">剩余天数</text>
+        <text class="detail-val">{{daysRemaining}} 天</text>
+      </view>
+      <view class="detail-row">
+        <text class="detail-key">到期日期</text>
+        <text class="detail-val">{{expiryDate}}</text>
+      </view>
+    </view>
+    <view class="formula-hint">
+      公式：call价格 / 标的价格 × 365 / {{daysRemaining}}
+    </view>
+  </view>
+
+  <!-- 公式说明 -->
+  <view class="card formula-card" wx:if="{{!result}}">
+    <view class="formula-title">📐 计算公式</view>
+    <view class="formula-content">
+      年化收益率 = call价格 / 标的价格 × 365 / 到期天数
+    </view>
+    <view class="formula-note">
+      其中到期天数 = 到期日期 - 当前日期
+    </view>
+  </view>
+</view>
